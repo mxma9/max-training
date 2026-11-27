@@ -2,7 +2,7 @@
 /* ---------- Données du plan ---------- */
 const PHASES=[
  {n:"Transition",s:"2026-11-09",e:"2026-11-15",goal:"Reprise propre : volume modéré, 0 plyo, relancer salle + natation."},
- {n:"Phase 1 · Base & seuil",s:"2026-11-16",e:"2026-12-13",goal:"Footings à FC < 140, seuil 4:22-4:28, VO2max 1000/800 m, volume 50-55 km, contrôle 5 km le 28 nov. Détaillé jusqu'au 29 nov ; la suite dépend de ton planning de travail."},
+ {n:"Phase 1 · Base & seuil",s:"2026-11-16",e:"2026-12-13",goal:"Footings à FC < 140, seuil 4:22-4:28, VO2max 1000/800 m, volume 50-55 km, contrôle 5 km reporté. Détaillé jusqu'au 29 nov ; la suite dépend de ton planning de travail."},
  {n:"À reconstruire",s:"2026-12-14",e:"2027-03-14",goal:"Proposition à valider : 10 km sous 40:00 en décembre-janvier, puis bloc marathon pour Rome (14 mars 2027). Plan détaillé une fois ton planning connu."}
 ];
 const GYM={
@@ -22,19 +22,19 @@ const PLAN=[
  {d:"2026-11-24",k:"run",t:"VO2max + Legs allégés",dur:"70' + 45'",d1:["Matin : échauffement 15' + gammes + 4 strides","6×800 m à 3:50-3:55, récup 90 s trot (stop à 4 reps si > 4:00)","Retour au calme 10'","Soir (≥ 6 h après) : Legs allégés — squat 3×5, RDL 3×6-8, hip thrust 3×8-10, mollets 3×12, préhab"],why:"Dernière séance de vitesse avant le test."},
  {d:"2026-11-25",k:"pull",t:"Natation #1 + Pull",dur:"50' + 60'",d1:["Matin : natation 2 000 m (300 m échauffement, 6×50 éducatifs, 5×200 continu à 20 s de repos, 400 m souple)",...GYM.pull],why:"Journée tampon avant le seuil de jeudi."},
  {d:"2026-11-26",k:"run",t:"Seuil 3×12'",dur:"80'",d1:["Échauffement 15' + gammes","3×12' à 4:22-4:26, récup 90 s trot","Retour au calme 10'"],why:"Seuil à 48 h du test 5 km. Arrête à 2×12 si la 1re rep est à RPE 9."},
- {d:"2026-11-27",k:"swim",t:"Footing + Natation #2 + mobilité",dur:"35' + 40' + 25'",d1:["Matin : footing très facile 5 km à 6:15 + 4 lignes droites × 20 s","Mobilité 25' : hanches, chevilles, thoracique","Soir : natation 1 500 m facile"],why:"Veille du test : sommeil, hydratation, glucides au dîner."},
- {d:"2026-11-28",k:"run",t:"CONTRÔLE 5 km",dur:"75'",d1:["Échauffement 20' + gammes + 4 strides","5 km : 3:46-3:48 sur les 2 premiers km, puis tout donner (cible 18:40-18:50)","Retour au calme 10-15'"],why:"Contrôle : une heure de référence réelle pour valider le sub-40 sur 10 km et fixer l'allure marathon."},
- {d:"2026-11-29",k:"long",t:"Sortie longue 14 km",dur:"1h25",d1:["14 km à 6:00-6:15, FC < 140, très facile après le test"],why:"Dernier jour avant la reprise du travail (30 nov) : plan à recalibrer."}
+ {d:"2026-11-27",k:"mob",t:"Récupération : mobilité + footing facile",dur:"25' + 30'",d1:["Footing très facile 4 km à 6:15 (FC < 140), seulement si la course ne fait pas mal au dos ni aux épaules ; sinon marche 30'","Mobilité douce 20-25' : bas du dos (chat-vache, enfant), hanches, thoracique, épaules","Pas de natation aujourd'h ui : on laisse les épaules et le dos souffler","Dîner riche en glucides, coucher tôt"],why:"Raideur, fatigue et douleurs au dos et aux épaules : on récupère plutôt que d'empiler."},
+ {d:"2026-11-28",k:"mob",t:"Repos actif (contrôle 5 km reporté)",dur:"45'",d1:["Pas de contrôle 5 km : reporté, on le reprogramme quand tu es frais","Marche 30-40' à l'extérieur","Mobilité 15-20' : dos, hanches, épaules","Hydratation, repas complets, sommeil"],why:"Le temps de référence serait faussé par la fatigue et la raideur : on protège la suite (Hyrox le 17 déc.)."},
+ {d:"2026-11-29",k:"long",t:"Sortie facile 10 km",dur:"1h05",d1:["10 km à 6:00-6:15, FC < 140, seulement si le dos et les épaules sont à 2/10 ou moins ; sinon 6 km, ou 40' de marche","Mobilité 10' après"],why:"Dernier jour avant la reprise du plan du 30 nov. : on arrive frais, pas fatigué."}
 ];
-const PKM={"2026-11-16":7,"2026-11-17":10,"2026-11-19":8,"2026-11-20":11,"2026-11-21":5,"2026-11-22":16,"2026-11-23":6,"2026-11-24":9,"2026-11-26":12,"2026-11-27":5,"2026-11-28":10,"2026-11-29":14};
+const PKM={"2026-11-16":7,"2026-11-17":10,"2026-11-19":8,"2026-11-20":11,"2026-11-21":5,"2026-11-22":16,"2026-11-23":6,"2026-11-24":9,"2026-11-26":12,"2026-11-27":4,"2026-11-29":10};
 /* séances de qualité : allure cible en s/km (lo-hi), limite d'arrêt ; m = longueur d'une répétition (m), t = durée (s) */
-const QUAL={"2026-11-17":{n:"VO2max 5×1000 m",lo:232,hi:237,stop:243,m:1000},"2026-11-24":{n:"VO2max 6×800 m",lo:230,hi:235,stop:240,m:800},"2026-11-20":{n:"Seuil 3×10 min",lo:264,hi:268,stop:274,t:600},"2026-11-26":{n:"Seuil 3×12 min",lo:262,hi:266,stop:272,t:720},"2026-11-28":{n:"Contrôle 5 km",lo:218,hi:228,stop:236,solo:true}};
+const QUAL={"2026-11-17":{n:"VO2max 5×1000 m",lo:232,hi:237,stop:243,m:1000},"2026-11-24":{n:"VO2max 6×800 m",lo:230,hi:235,stop:240,m:800},"2026-11-20":{n:"Seuil 3×10 min",lo:264,hi:268,stop:274,t:600},"2026-11-26":{n:"Seuil 3×12 min",lo:262,hi:266,stop:272,t:720}};
 const FCMAX_EASY=140;
 const KIND={mob:"Mobilité",push:"Push",pull:"Pull",legs:"Legs",fa:"Full body A",fb:"Full body B",run:"Course",long:"Sortie longue",swim:"Natation",pilates:"Pilates",climb:"Escalade",rest:"Repos"};
 const ACT={run:"Course",swim:"Natation",gym:"Salle",pilates:"Pilates",mob:"Mobilité",climb:"Escalade",walk:"Marche",ride:"Vélo",autre:"Autre"};
 const AVAIL=["Libre","Matin pris","Soir pris","Journée prise"];
 const PROFILE0={labels:["Zone sensible 1","Zone sensible 2"],target:null};
-const GOALS="10 km sous 40:00 (3:59/km) ; marathon de Rome le 14 mars 2027 (objectif 3:05-3:10 à confirmer après le contrôle 5 km et la tentative 10 km) ; swimrun plus tard, sans date ; PR semi mis de côté";
+const GOALS="10 km sous 40:00 (3:59/km) ; marathon de Rome le 14 mars 2027 (objectif 3:05-3:10 à confirmer après la tentative 10 km) ; swimrun plus tard, sans date ; PR semi mis de côté";
 const ROME="2027-03-14";
 
 /* ---------- État & stockage ---------- */
