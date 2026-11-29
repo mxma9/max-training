@@ -94,7 +94,7 @@ const GYM_LIGHT=a=>a.map(x=>x.replace(/ (\d)×/," $1×")).slice(0,-1);
 const V={ // mardi
  1:["Fartlek 6×2'",["6×2' à 3:55-4:00 (allure 10 km), récup 2' trot"],11,"55'","3:55","4:00",{t:120}],
  2:["VO2max 5×1000 m",["5×1000 m à 3:52-3:57, récup 2' trot (stop à 4 reps si > 4:03)"],12,"65'","3:52","3:57",{m:1000}],
- 3:["VO2max 6×800 m",["6×800 m à 3:50-3:55, récup 90 s trot (stop à 4 reps si > 4:00)"],11,"60'","3:50","3:55",{m:800}],
+ 3:["VO2max 5×800 m",["5×800 m à 3:50-3:55, récup 90 s trot (stop à 3 reps si > 4:00)"],10,"55'","3:50","3:55",{m:800}],
  4:["8×400 m",["8×400 m à 3:48-3:52, récup 60 s trot (semaine de fêtes : volume réduit)"],9,"50'","3:48","3:52",{m:400}],
  5:["VO2max 5×1000 m",["5×1000 m à 3:50-3:55, récup 2' trot (stop à 4 reps si > 4:01)"],12,"65'","3:50","3:55",{m:1000}],
  6:["10 km spé 5×1200 m",["5×1200 m à 3:55-3:58, récup 90 s trot"],13,"65'","3:55","3:58",{m:1200}],
@@ -111,7 +111,6 @@ const V={ // mardi
 const F={ // vendredi
  1:["Seuil 2×12'",["2×12' à 4:24-4:28, récup 2' trot"],11,"60'","4:24","4:28",{t:720}],
  2:["Seuil 3×10'",["3×10' à 4:24-4:28, récup 90 s trot"],11,"65'","4:24","4:28",{t:600}],
- 3:["Seuil 3×12'",["3×12' à 4:22-4:26, récup 90 s trot"],12,"70'","4:22","4:26",{t:720}],
  4:["Seuil 2×10'",["2×10' à 4:24-4:28, récup 90 s trot"],9,"55'","4:24","4:28",{t:600}],
  5:["Seuil 4×8'",["4×8' à 4:22-4:26, récup 60 s trot"],12,"65'","4:22","4:26",{t:480}],
  6:["Seuil 2×15'",["2×15' à 4:22-4:26, récup 2' trot"],12,"65'","4:22","4:26",{t:900}],
@@ -123,9 +122,9 @@ const F={ // vendredi
  13:["Allure marathon 2×4 km",["2×4 km à "+AM+", récup 2' footing"],12,"65'","4:25","4:30",{m:4000}],
  14:["Allure marathon 3×3 km",["3×3 km à "+AM+", récup 2' footing"],12,"65'","4:25","4:30",{m:3000}]
 };
-const THU=[0,8,9,10,8,10,10,10,8,8,8,8,8,8,8,6];
+const THU=[0,8,9,0,8,10,10,10,8,8,8,8,8,8,8,6];
 const SAT=[0,5,5,5,5,5,5,5,4,4,4,4,4,5,5,3];
-const LONG={1:16,2:18,3:20,4:14,5:18,6:20,7:22,9:22,10:24,11:26,12:32,13:20,14:16};
+const LONG={1:16,2:18,3:16,4:14,5:18,6:20,7:22,9:22,10:24,11:26,12:32,13:20,14:16};
 const SW={ // [total m Lun, principal m, texte, total Jeu]
  1:[2000,1000,"5×200 continu à 20 s de repos",2000],2:[2200,1200,"6×200 continu à 20 s de repos",2000],3:[2200,1200,"3×400 continu à 30 s de repos",2000],4:[2000,1000,"5×200 continu à 20 s de repos",2000],5:[2500,1600,"4×400 continu à 30 s de repos",2000],
  6:[2500,1600,"8×200 à 20 s de repos (allure un peu plus vive)",2200],7:[2500,1600,"4×400 continu à 30 s de repos",2200],8:[2000,1000,"5×200 continu à 20 s de repos",2000],
@@ -159,6 +158,11 @@ const swimL=(w,i)=>{
   const e=SWB[w]&&SWB[w][i];
   if(!e)return w===3&&i===1?["Hyrox : pas de natation ce jour-là."]:[(i?"Soir : ":"Matin : ")+(i?swim2(w):swim1(w))];
   return [`${i?"Soir":"Matin"} : natation ${e[1]} m · ${e[0]} (bassin 50 m)`,...e[2]]};
+// Semaine 3 : Hyrox du jeudi 17 déc (à ton rythme, en soutien), course réduite, natation en plus
+const SW3F={k:"swim",t:"Natation récupération (lendemain d'Hyrox)",dur:"45'",d1:["Matin : natation 1 800 m · récupération active (bassin 50 m), sans plaquettes","300 m échauffement très souple","6×50 éducatifs (rattrapé, doigts traînants) à 20 s de repos","6×100 crawl facile à 1:45-1:50/100 m, 15 s de repos : aucune recherche de vitesse","4×100 pull-buoy facile","300 m dos et crawl souple","Mobilité 10' après la piscine : hanches, thoracique, fessiers"],why:"La natation relâche les jambes et le dos après l'Hyrox sans les charger. Elle remplace la séance de seuil du vendredi."};
+const HYR={k:"run",t:"HYROX (à ton rythme)",dur:"~1h30",d1:["Course en soutien, sans chercher la performance : allure confortable sur les 8 × 1 km de course et sur les stations","Échauffement 10-15' : mobilité hanches et épaules + 3 min de trot","Boire et manger comme un jour de course ; pas de footing ni de natation ce jour-là","Règle d'arrêt : douleur au dos ou aux épaules à 3/10 ou plus = tu ralentis ou tu laisses le partenaire reprendre"],why:"Tu as déjà fait un Hyrox, l'objectif est le plaisir et le soutien. Les 8 km de course comptent comme une séance facile dans la semaine."};
+const HYB=["Bonus Hyrox (15', à la fin, charges légères, sans te mettre dans le rouge) : 3 tours de","  · 15 wall balls (charge légère)","  · 20 m de fentes marchées avec haltères ou sac de sable","  · 20 m de farmer carry (charges modérées)","  · 250 m de rameur à allure facile","  · Traîneau si disponible : 2×10 m en poussée facile","Objectif : te remettre les gestes en tête, pas de fatigue : tu dois pouvoir parler pendant tout le circuit."];
+const GA3=["Squat goblet 2×8 (léger)","Tirage horizontal 3×10","Développé haltères 3×10","Soulevé de terre roumain léger 2×8","Gainage 3×30 s","Aucun échec, aucune fatigue de jambes avant jeudi"];
 const WARM="Échauffement 15' + gammes",COOL="Retour au calme 10'";
 const PH_LINES=["Phase 2 · Base & vitesse","Phase 3 · 10 km","Phase 4 · Marathon","Phase 5 · Affûtage"];
 let km0=0;
@@ -169,17 +173,17 @@ for(let w=1;w<=15;w++){
   const gA=w===15?["Full body léger : squat à vide ou goblet 2×8, tirage 2×10, développé haltères 2×10, gainage 2×30 s. Aucun échec."]:w===14?GYM.A.slice(0,7).map(x=>x.replace(/^(.*?) (\d)×/,"$1 2×")):light13?GYM.A.map(x=>x):GYM.A;
   const gB=w===13?GYM.B:GYM.B;
   // Lundi
-  const mT=w===15?"Natation + Full body léger":w===14?"Natation + mobilité":"Natation #1 + Full body B";
-  add(0,{k:w===14?"swim":"fb",t:mT,dur:w===15?"35' + 40'":w===14?"45' + 25'":swD(w,0)+"' + 60'",d1:[...swimL(w,0),...(w===15?gA:w===14?["Mobilité 25' : hanches, chevilles, thoracique, fessiers (pas de salle : on arrive frais)"]:["Salle (full body B) :",...gB])],why:w===14?"Dernière semaine avant l'affûtage final : on protège les jambes.":"Full body B : jambes modérées, haut du corps et finisher bras. Loin des séances de qualité."});
+  const mT=w===15?"Natation + Full body léger":w===14?"Natation + mobilité":w===3?"Natation + Full body B + bonus Hyrox":"Natation #1 + Full body B";
+  add(0,{k:w===14?"swim":"fb",t:mT,dur:w===15?"35' + 40'":w===14?"45' + 25'":swD(w,0)+(w===3?"' + 75'":"' + 60'"),d1:[...swimL(w,0),...(w===15?gA:w===14?["Mobilité 25' : hanches, chevilles, thoracique, fessiers (pas de salle : on arrive frais)"]:["Salle (full body B) :",...gB,...(w===3?HYB:[])])],why:w===14?"Dernière semaine avant l'affûtage final : on protège les jambes.":"Full body B : jambes modérées, haut du corps et finisher bras. Loin des séances de qualité."});
   // Mardi
   const v=V[w];add(1,{k:"run",t:v[0],dur:v[3],d1:[WARM,...v[1],COOL],why:w<=5?"Phase 2 : vitesse aérobie et seuil.":w<=8?"Phase 3 : préparation du 10 km sous 40:00 (3:59/km).":w<=12?"Phase 4 : qualité d'entretien + spécifique marathon.":"Affûtage : on garde l'intensité, on réduit le volume."});
   // Mercredi
-  add(2,w===15?{k:"mob",t:"Mobilité + repos",dur:"30'",d1:["Mobilité 20-25' : hanches, chevilles, thoracique","Marche ou repos, glucides, sommeil"],why:"Semaine du marathon : on arrive frais."}:{k:"fa",t:w===14?"Full body A léger":"Full body A (jambes lourdes)",dur:"60'",d1:["Salle (full body A) :",...gA,...(w===14?["Charges à 80 %, 2 séries, aucun échec"]:[])],why:w>=13?"Maintien, pas de fatigue résiduelle avant la course.":"Séance jambes lourde, à 48 h de la qualité du vendredi."});
+  add(2,w===15?{k:"mob",t:"Mobilité + repos",dur:"30'",d1:["Mobilité 20-25' : hanches, chevilles, thoracique","Marche ou repos, glucides, sommeil"],why:"Semaine du marathon : on arrive frais."}:{k:"fa",t:w===14?"Full body A léger":w===3?"Full body A allégé (veille d'Hyrox : pas de jambes lourdes)":"Full body A (jambes lourdes)",dur:w===3?"45'":"60'",d1:["Salle (full body A) :",...(w===3?GA3:gA),...(w===14?["Charges à 80 %, 2 séries, aucun échec"]:[])],why:w===3?"Jeudi : Hyrox. On garde le haut du corps et on évite les jambes lourdes.":w>=13?"Maintien, pas de fatigue résiduelle avant la course.":"Séance jambes lourde, à 48 h de la qualité du vendredi."});
   // Jeudi
-  const tk=THU[w];add(3,{k:"run",t:w===15?"Footing + lignes droites":"Footing + Natation #2",dur:w===15?"35'":(w===3?"55'":"55' + "+swD(w,1)+"'"),d1:[`Matin : footing facile ${tk} km à ${EZ}, FC < 140 + 4 lignes droites × 20 s`,...(w===15?[]:swimL(w,1))],why:"Jour facile entre deux séances de qualité."});
+  const tk=THU[w];add(3,w===3?HYR:{k:"run",t:w===15?"Footing + lignes droites":"Footing + Natation #2",dur:w===15?"35'":(w===3?"55'":"55' + "+swD(w,1)+"'"),d1:[`Matin : footing facile ${tk} km à ${EZ}, FC < 140 + 4 lignes droites × 20 s`,...(w===15?[]:swimL(w,1))],why:"Jour facile entre deux séances de qualité."});
   // Vendredi
   if(F[w]){const f=F[w];add(4,{k:"run",t:f[0],dur:f[3],d1:[WARM,...f[1],COOL],why:w<=7?"Seuil : endurance au rythme du 10 km.":"Allure marathon : apprendre à tenir 4:25-4:30 sur la durée."});}
-  else add(4,{k:"mob",t:w===8?"Footing + lignes droites":"Repos actif",dur:w===8?"40'":"25'",d1:w===8?["Footing facile 6 km à "+EZ+" + 4 lignes droites × 20 s","Mobilité 15'"]:["Mobilité 20' ou 20' de trot très facile","Glucides, hydratation, sommeil"],why:w===8?"Veille de la tentative 10 km : fraîcheur avant tout.":"Veille du marathon : repos."});
+  else add(4,w===3?SW3F:{k:"mob",t:w===8?"Footing + lignes droites":"Repos actif",dur:w===8?"40'":"25'",d1:w===8?["Footing facile 6 km à "+EZ+" + 4 lignes droites × 20 s","Mobilité 15'"]:["Mobilité 20' ou 20' de trot très facile","Glucides, hydratation, sommeil"],why:w===8?"Veille de la tentative 10 km : fraîcheur avant tout.":"Veille du marathon : repos."});
   // Samedi
   const sk=SAT[w];add(5,{k:"mob",t:w===15?"Footing d'activation + mobilité":"Mobilité + footing",dur:w===15?"25' + 15'":"30' + 30'",d1:[`Footing facile ${sk} km à ${EZ}, FC < 140${w===15?" + 4 lignes droites":""}`,"Mobilité 25-30' : hanches, chevilles, thoracique, fessiers",...(w===15||w===8?["Dîner riche en glucides"]:[])],why:w===15?"Veille du marathon : dernière sortie, glucides et sommeil.":w===8?"Veille de la tentative 10 km.":"Veille de sortie longue."});
   // Dimanche
