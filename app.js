@@ -134,6 +134,31 @@ const SW={ // [total m Lun, principal m, texte, total Jeu]
 };
 const swim1=w=>{const[t,m,txt]=SW[w];if(!m)return "Natation 1 500 m souple, sans chrono";return `Natation ${t} m (300 m échauffement, 6×50 éducatifs, ${txt}, ${t-600-m} m souple)`};
 const swim2=w=>{const t=SW[w][3];return `Natation ${t} m aérobie facile (300 m échauffement, 6×50 techniques, reste à allure confortable, pull-buoy possible sur 4×200)`};
+
+// Natation : bloc vitesse + endurance, 8 semaines (bassin 50 m, CSS provisoire 1:36/100 m)
+const PLQ=" Plaquettes : retire-les dès que l'épaule fait 3/10.";
+const SWB={
+1:[["Vitesse courte + technique",2000,["400 m échauffement : 200 m souple + 4×50 progressifs","6×50 éducatifs (rattrapé, doigts traînants, un bras) à 20 s de repos","8×50 vifs à 1:28-1:32/100 m, 30 s de repos : vite mais fluide","4×100 pull-buoy à 1:40-1:42/100 m, 15 s de repos","6×25 sprint, 30 s de repos","350 m souple (crawl/dos). Pas de plaquettes cette semaine."]],
+ ["Test seuil 400 + 200 m",1800,["400 m échauffement : 200 m souple + 4×50 progressifs","6×50 éducatifs à 20 s de repos","TEST 400 m à fond, régulier : note ton temps","200 m très souple, puis 3 à 5 min de repos total","TEST 200 m à fond : note ton temps","300 m retour au calme","Allure seuil par 100 m = (temps 400 m − temps 200 m) ÷ 2. Envoie-moi les deux temps, j'ajuste toutes les allures."]]],
+2:[["Technique",2000,["300 m échauffement souple, respiration tous les 3 mouvements","6×50 éducatifs : 2 rattrapé, 2 doigts traînants, 2 un bras, à 20 s de repos","4×100 pull-buoy à 1:40-1:45/100 m, 15 s de repos : prise d'eau et rotation des hanches","8×50 crawl en comptant tes coups de bras : garde le même nombre, objectif −1 coup, 20 s de repos","4×100 crawl à 1:40-1:42/100 m, 15 s de repos","200 m retour au calme"]],
+ ["Endurance",2200,["400 m échauffement : 200 m souple + 4×50 progressifs","6×50 éducatifs à 20 s de repos","3×400 continu à 1:40-1:42/100 m, 30 s de repos","200 m pull-buoy facile","100 m souple"]]],
+3:[["Seuil",2400,["400 m échauffement : 200 m souple + 4×50 progressifs","6×50 éducatifs à 20 s de repos","6×100 seuil à 1:35-1:37/100 m, 15 s de repos : les 3 premiers sans matériel, les 3 derniers avec plaquettes."+PLQ,"4×200 pull-buoy à 1:40-1:42/100 m, 20 s de repos","300 m retour au calme"]],null],
+4:[["Endurance",2200,["400 m échauffement : 200 m souple + 4×50 progressifs","6×50 éducatifs à 20 s de repos","4×300 continu à 1:40-1:42/100 m, 20 s de repos","300 m pull-buoy souple"]],
+ ["Technique (fêtes)",1800,["300 m échauffement souple","8×50 éducatifs à 20 s de repos","6×100 crawl en comptant tes coups de bras, 1:40/100 m, 15 s de repos","4×50 vifs, 30 s de repos","300 m souple"]]],
+5:[["Seuil",2400,["400 m échauffement : 200 m souple + 4×50 progressifs","6×50 éducatifs à 20 s de repos","8×100 seuil à 1:35-1:37/100 m, 15 s de repos : plaquettes sur les 4 derniers."+PLQ,"4×100 pull-buoy à 1:42-1:45/100 m, 15 s de repos","8×25 vifs, 20 s de repos","300 m retour au calme"]],
+ ["Endurance",2200,["400 m échauffement : 200 m souple + 4×50 progressifs","6×50 éducatifs à 20 s de repos","3×400 continu à 1:40-1:42/100 m, 30 s de repos : le 2e avec plaquettes."+PLQ,"300 m pull-buoy souple"]]],
+6:[["Seuil",2600,["400 m échauffement : 200 m souple + 4×50 progressifs","6×50 éducatifs à 20 s de repos","5×200 seuil à 1:36-1:38/100 m, 20 s de repos : plaquettes sur les 2e et 4e."+PLQ,"4×100 pull-buoy facile, 15 s de repos","6×50 vifs à 1:28-1:32/100 m, 30 s de repos","200 m retour au calme"]],
+ ["Technique + vitesse",2200,["300 m échauffement souple","6×50 éducatifs à 20 s de repos","6×100 crawl en comptant tes coups de bras, 1:38-1:40/100 m, 15 s de repos","8×50 vifs à 1:28-1:32/100 m, 30 s de repos","4×100 pull-buoy facile","200 m souple"]]],
+7:[["Seuil + vitesse",2600,["400 m échauffement : 200 m souple + 4×50 progressifs","6×50 éducatifs à 20 s de repos","6×100 seuil à 1:34-1:36/100 m, 15 s de repos","4×200 seuil à 1:36-1:38/100 m, 20 s de repos : plaquettes sur 2."+PLQ,"6×50 vifs, 30 s de repos","200 m retour au calme"]],
+ ["Endurance + nouveau test",2200,["400 m échauffement : 200 m souple + 4×50 progressifs","6×50 éducatifs à 20 s de repos","TEST 400 m à fond, régulier : note ton temps","200 m très souple, puis 3 à 5 min de repos total","TEST 200 m à fond : note ton temps","200 m souple","4×100 pull-buoy à 1:40-1:42/100 m, 15 s de repos","100 m souple"]]],
+8:[["Technique (affûtage)",1200,["300 m échauffement souple","6×50 éducatifs à 20 s de repos","4×100 crawl souple en comptant tes coups de bras","200 m retour au calme"]],
+ ["Activation (3 jours avant le 10 km)",1200,["300 m échauffement souple","4×50 éducatifs","6×50 vifs à 1:28-1:32/100 m, 40 s de repos : frais, sans forcer","4×100 pull-buoy facile"]]]
+};
+const swD=(w,i)=>{const e=SWB[w]&&SWB[w][i];return e?Math.round(e[1]/100*2.2):45};
+const swimL=(w,i)=>{
+  const e=SWB[w]&&SWB[w][i];
+  if(!e)return w===3&&i===1?["Hyrox : pas de natation ce jour-là."]:[(i?"Soir : ":"Matin : ")+(i?swim2(w):swim1(w))];
+  return [`${i?"Soir":"Matin"} : natation ${e[1]} m · ${e[0]} (bassin 50 m)`,...e[2]]};
 const WARM="Échauffement 15' + gammes",COOL="Retour au calme 10'";
 const PH_LINES=["Phase 2 · Base & vitesse","Phase 3 · 10 km","Phase 4 · Marathon","Phase 5 · Affûtage"];
 let km0=0;
@@ -145,13 +170,13 @@ for(let w=1;w<=15;w++){
   const gB=w===13?GYM.B:GYM.B;
   // Lundi
   const mT=w===15?"Natation + Full body léger":w===14?"Natation + mobilité":"Natation #1 + Full body B";
-  add(0,{k:w===14?"swim":"fb",t:mT,dur:w===15?"35' + 40'":w===14?"45' + 25'":"50' + 60'",d1:[(w===15?"Matin : ":"Matin : ")+swim1(w),...(w===15?gA:w===14?["Mobilité 25' : hanches, chevilles, thoracique, fessiers (pas de salle : on arrive frais)"]:["Salle (full body B) :",...gB])],why:w===14?"Dernière semaine avant l'affûtage final : on protège les jambes.":"Full body B : jambes modérées, haut du corps et finisher bras. Loin des séances de qualité."});
+  add(0,{k:w===14?"swim":"fb",t:mT,dur:w===15?"35' + 40'":w===14?"45' + 25'":swD(w,0)+"' + 60'",d1:[...swimL(w,0),...(w===15?gA:w===14?["Mobilité 25' : hanches, chevilles, thoracique, fessiers (pas de salle : on arrive frais)"]:["Salle (full body B) :",...gB])],why:w===14?"Dernière semaine avant l'affûtage final : on protège les jambes.":"Full body B : jambes modérées, haut du corps et finisher bras. Loin des séances de qualité."});
   // Mardi
   const v=V[w];add(1,{k:"run",t:v[0],dur:v[3],d1:[WARM,...v[1],COOL],why:w<=5?"Phase 2 : vitesse aérobie et seuil.":w<=8?"Phase 3 : préparation du 10 km sous 40:00 (3:59/km).":w<=12?"Phase 4 : qualité d'entretien + spécifique marathon.":"Affûtage : on garde l'intensité, on réduit le volume."});
   // Mercredi
   add(2,w===15?{k:"mob",t:"Mobilité + repos",dur:"30'",d1:["Mobilité 20-25' : hanches, chevilles, thoracique","Marche ou repos, glucides, sommeil"],why:"Semaine du marathon : on arrive frais."}:{k:"fa",t:w===14?"Full body A léger":"Full body A (jambes lourdes)",dur:"60'",d1:["Salle (full body A) :",...gA,...(w===14?["Charges à 80 %, 2 séries, aucun échec"]:[])],why:w>=13?"Maintien, pas de fatigue résiduelle avant la course.":"Séance jambes lourde, à 48 h de la qualité du vendredi."});
   // Jeudi
-  const tk=THU[w];add(3,{k:"run",t:w===15?"Footing + lignes droites":"Footing + Natation #2",dur:w===15?"35'":"55' + 45'",d1:[`Matin : footing facile ${tk} km à ${EZ}, FC < 140 + 4 lignes droites × 20 s`,...(w===15?[]:["Soir : "+swim2(w)])],why:"Jour facile entre deux séances de qualité."});
+  const tk=THU[w];add(3,{k:"run",t:w===15?"Footing + lignes droites":"Footing + Natation #2",dur:w===15?"35'":(w===3?"55'":"55' + "+swD(w,1)+"'"),d1:[`Matin : footing facile ${tk} km à ${EZ}, FC < 140 + 4 lignes droites × 20 s`,...(w===15?[]:swimL(w,1))],why:"Jour facile entre deux séances de qualité."});
   // Vendredi
   if(F[w]){const f=F[w];add(4,{k:"run",t:f[0],dur:f[3],d1:[WARM,...f[1],COOL],why:w<=7?"Seuil : endurance au rythme du 10 km.":"Allure marathon : apprendre à tenir 4:25-4:30 sur la durée."});}
   else add(4,{k:"mob",t:w===8?"Footing + lignes droites":"Repos actif",dur:w===8?"40'":"25'",d1:w===8?["Footing facile 6 km à "+EZ+" + 4 lignes droites × 20 s","Mobilité 15'"]:["Mobilité 20' ou 20' de trot très facile","Glucides, hydratation, sommeil"],why:w===8?"Veille de la tentative 10 km : fraîcheur avant tout.":"Veille du marathon : repos."});
