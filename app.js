@@ -109,7 +109,7 @@ const V={ // mardi
  15:["Rappel d'allure 3×1000 m",["3×1000 m à "+AM+", récup 90 s trot"],7,"40'","4:25","4:30",{m:1000}]
 };
 const F={ // vendredi
- 1:["Seuil 2×12'",["2×12' à 4:24-4:28, récup 2' trot"],11,"60'","4:24","4:28",{t:720}],
+ 1:["Seuil 3×12'",["3×12' à 4:22-4:26, récup 90 s trot"],13.5,"65'","4:22","4:26",{t:720}],
  2:["Seuil 3×10'",["3×10' à 4:24-4:28, récup 90 s trot"],11,"65'","4:24","4:28",{t:600}],
  4:["Seuil 2×10'",["2×10' à 4:24-4:28, récup 90 s trot"],9,"55'","4:24","4:28",{t:600}],
  5:["Seuil 4×8'",["4×8' à 4:22-4:26, récup 60 s trot"],12,"65'","4:22","4:26",{t:480}],
@@ -122,9 +122,9 @@ const F={ // vendredi
  13:["Allure marathon 2×4 km",["2×4 km à "+AM+", récup 2' footing"],12,"65'","4:25","4:30",{m:4000}],
  14:["Allure marathon 3×3 km",["3×3 km à "+AM+", récup 2' footing"],12,"65'","4:25","4:30",{m:3000}]
 };
-const THU=[0,8,9,0,8,10,10,10,8,8,8,8,8,8,8,6];
+const THU=[0,8,10,0,8,10,10,10,8,8,8,8,8,8,8,6];
 const SAT=[0,5,5,5,5,5,5,5,4,4,4,4,4,5,5,3];
-const LONG={1:18,2:18,3:16,4:14,5:18,6:20,7:22,9:22,10:24,11:26,12:32,13:20,14:16};
+const LONG={1:18,2:20,3:16,4:14,5:18,6:20,7:22,9:22,10:24,11:26,12:32,13:20,14:16};
 const SW={ // [total m Lun, principal m, texte, total Jeu]
  1:[2000,1000,"5×200 continu à 20 s de repos",2000],2:[2200,1200,"6×200 continu à 20 s de repos",2000],3:[2200,1200,"3×400 continu à 30 s de repos",2000],4:[2000,1000,"5×200 continu à 20 s de repos",2000],5:[2500,1600,"4×400 continu à 30 s de repos",2000],
  6:[2500,1600,"8×200 à 20 s de repos (allure un peu plus vive)",2200],7:[2500,1600,"4×400 continu à 30 s de repos",2200],8:[2000,1000,"5×200 continu à 20 s de repos",2000],
@@ -165,7 +165,7 @@ const HYB=["Bonus Hyrox (15', à la fin, charges légères, sans te mettre dans 
 const GA3=["Squat goblet 2×8 (léger)","Tirage horizontal 3×10","Développé haltères 3×10","Soulevé de terre roumain léger 2×8","Gainage 3×30 s","Aucun échec, aucune fatigue de jambes avant jeudi"];
 // Volume réel des séances de qualité (km de travail + récupérations à 9,5 km/h) ; échauffement 15' + lignes droites + retour au calme 10' = 4,95 km
 const CORE_V={1:4.62,2:6.27,3:4.95,4:4.31,5:6.27,6:6.95,7:7.35,8:3.63,9:6.63,10:6.27,11:10.83,12:9.5,13:6.63,14:4.95,15:3.48};
-const CORE_F={1:5.72,2:7.23,4:4.74,5:7.68,6:7.07,7:8.58,9:10.47,10:14.47,11:16.5,12:10.0,13:8.32,14:9.63};
+const CORE_F={1:8.58,2:7.23,4:4.74,5:7.68,6:7.07,7:8.58,9:10.47,10:14.47,11:16.5,12:10.0,13:8.32,14:9.63};
 const fitQ=(core,target,dur0)=>({wu:15,cd:10,km:Math.round((core+4.95)*2)/2,dur:dur0});
 // Écart entre le volume visé et le volume réel des séances de qualité : reporté en footing facile (jeudi, samedi)
 const EXTRA=w=>{if([3,8,15].includes(w))return[0,0];const t=V[w][2]+(F[w]?F[w][2]:0),r=Math.round((CORE_V[w]+4.95)*2)/2+(F[w]?Math.round((CORE_F[w]+4.95)*2)/2:0),d=t-r;return[Math.round(d*0.6),Math.round(d*0.4)]};
