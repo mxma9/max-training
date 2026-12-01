@@ -124,7 +124,7 @@ const F={ // vendredi
 };
 const THU=[0,8,9,0,8,10,10,10,8,8,8,8,8,8,8,6];
 const SAT=[0,5,5,5,5,5,5,5,4,4,4,4,4,5,5,3];
-const LONG={1:16,2:18,3:16,4:14,5:18,6:20,7:22,9:22,10:24,11:26,12:32,13:20,14:16};
+const LONG={1:18,2:18,3:16,4:14,5:18,6:20,7:22,9:22,10:24,11:26,12:32,13:20,14:16};
 const SW={ // [total m Lun, principal m, texte, total Jeu]
  1:[2000,1000,"5×200 continu à 20 s de repos",2000],2:[2200,1200,"6×200 continu à 20 s de repos",2000],3:[2200,1200,"3×400 continu à 30 s de repos",2000],4:[2000,1000,"5×200 continu à 20 s de repos",2000],5:[2500,1600,"4×400 continu à 30 s de repos",2000],
  6:[2500,1600,"8×200 à 20 s de repos (allure un peu plus vive)",2200],7:[2500,1600,"4×400 continu à 30 s de repos",2200],8:[2000,1000,"5×200 continu à 20 s de repos",2000],
