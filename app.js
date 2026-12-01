@@ -166,10 +166,9 @@ const GA3=["Squat goblet 2×8 (léger)","Tirage horizontal 3×10","Développé h
 // Volume réel des séances de qualité (km de travail + récupérations à 9,5 km/h) ; échauffement 15' + lignes droites + retour au calme 10' = 4,95 km
 const CORE_V={1:4.62,2:6.27,3:4.95,4:4.31,5:6.27,6:6.95,7:7.35,8:3.63,9:6.63,10:6.27,11:10.83,12:9.5,13:6.63,14:4.95,15:3.48};
 const CORE_F={1:5.72,2:7.23,4:4.74,5:7.68,6:7.07,7:8.58,9:10.47,10:14.47,11:16.5,12:10.0,13:8.32,14:9.63};
-const fitQ=(core,target,dur0)=>{const base=core+4.95,extra=target-base;let wu=15,cd=10,km;
-  if(extra>0.4){const m=Math.round(extra/0.1617/5)*5,a=Math.floor(m/10)*5;wu+=a;cd+=m-a;km=base+m*0.1617}
-  else if(extra<-0.3){wu=10;cd=8;km=base-1.1}else km=base;
-  return {wu,cd,km:Math.round(km*2)/2,dur:(parseInt(dur0)+wu-15+cd-10)+"'"}};
+const fitQ=(core,target,dur0)=>({wu:15,cd:10,km:Math.round((core+4.95)*2)/2,dur:dur0});
+// Écart entre le volume visé et le volume réel des séances de qualité : reporté en footing facile (jeudi, samedi)
+const EXTRA=w=>{if([3,8,15].includes(w))return[0,0];const t=V[w][2]+(F[w]?F[w][2]:0),r=Math.round((CORE_V[w]+4.95)*2)/2+(F[w]?Math.round((CORE_F[w]+4.95)*2)/2:0),d=t-r;return[Math.round(d*0.6),Math.round(d*0.4)]};
 const WARM="Échauffement 15' + gammes",COOL="Retour au calme 10'";
 const PH_LINES=["Phase 2 · Base & vitesse","Phase 3 · 10 km","Phase 4 · Marathon","Phase 5 · Affûtage"];
 let km0=0;
@@ -187,13 +186,13 @@ for(let w=1;w<=15;w++){
   // Mercredi
   add(2,w===15?{k:"mob",t:"Mobilité + repos",dur:"30'",d1:["Mobilité 20-25' : hanches, chevilles, thoracique","Marche ou repos, glucides, sommeil"],why:"Semaine du marathon : on arrive frais."}:{k:"fa",t:w===14?"Full body A léger":w===3?"Full body A allégé (veille d'Hyrox : pas de jambes lourdes)":"Full body A (jambes lourdes)",dur:w===3?"45'":"60'",d1:["Salle (full body A) :",...(w===3?GA3:gA),...(w===14?["Charges à 80 %, 2 séries, aucun échec"]:[])],why:w===3?"Jeudi : Hyrox. On garde le haut du corps et on évite les jambes lourdes.":w>=13?"Maintien, pas de fatigue résiduelle avant la course.":"Séance jambes lourde, à 48 h de la qualité du vendredi."});
   // Jeudi
-  const tk=THU[w];add(3,w===3?HYR:{k:"run",t:w===15?"Footing + lignes droites":"Footing + Natation #2",dur:w===15?"35'":(w===3?"55'":"55' + "+swD(w,1)+"'"),d1:[`Matin : footing facile ${tk} km à ${EZ}, FC < 140 + 4 lignes droites × 20 s`,...(w===15?[]:swimL(w,1))],why:"Jour facile entre deux séances de qualité."});
+  const xt=EXTRA(w),tk=w===3?0:w===1?9:Math.max(6,Math.min(11,THU[w]+xt[0]));add(3,w===3?HYR:{k:"run",t:w===15?"Footing + lignes droites":"Footing + Natation #2",dur:w===15?"35'":(w===3?"55'":Math.round(tk*6.1/5)*5+"' + "+swD(w,1)+"'"),d1:[`Matin : footing facile ${tk} km à ${EZ}, FC < 140 + 4 lignes droites × 20 s`,...(w===15?[]:swimL(w,1))],why:"Jour facile entre deux séances de qualité."});
   // Vendredi
   const ff=F[w]?fitQ(CORE_F[w],F[w][2],F[w][3]):null;
   if(F[w]){const f=F[w];add(4,{k:"run",t:f[0],dur:ff.dur,d1:["Échauffement "+ff.wu+"' + gammes",...f[1],"Retour au calme "+ff.cd+"'"],why:w<=7?"Seuil : endurance au rythme du 10 km.":"Allure marathon : apprendre à tenir 4:25-4:30 sur la durée."});}
   else add(4,w===3?SW3F:{k:"mob",t:w===8?"Footing + lignes droites":"Repos actif",dur:w===8?"40'":"25'",d1:w===8?["Footing facile 6 km à "+EZ+" + 4 lignes droites × 20 s","Mobilité 15'"]:["Mobilité 20' ou 20' de trot très facile","Glucides, hydratation, sommeil"],why:w===8?"Veille de la tentative 10 km : fraîcheur avant tout.":"Veille du marathon : repos."});
   // Samedi
-  const sk=SAT[w];add(5,{k:"mob",t:w===15?"Footing d'activation + mobilité":"Mobilité + footing",dur:w===15?"25' + 15'":"30' + 30'",d1:[`Footing facile ${sk} km à ${EZ}, FC < 140${w===15?" + 4 lignes droites":""}`,"Mobilité 25-30' : hanches, chevilles, thoracique, fessiers",...(w===15||w===8?["Dîner riche en glucides"]:[])],why:w===15?"Veille du marathon : dernière sortie, glucides et sommeil.":w===8?"Veille de la tentative 10 km.":"Veille de sortie longue."});
+  const sk=w===1?6:Math.max(3,Math.min(7,SAT[w]+xt[1]));add(5,{k:"mob",t:w===15?"Footing d'activation + mobilité":"Mobilité + footing",dur:w===15?"25' + 15'":"30' + 30'",d1:[`Footing facile ${sk} km à ${EZ}, FC < 140${w===15?" + 4 lignes droites":""}`,"Mobilité 25-30' : hanches, chevilles, thoracique, fessiers",...(w===15||w===8?["Dîner riche en glucides"]:[])],why:w===15?"Veille du marathon : dernière sortie, glucides et sommeil.":w===8?"Veille de la tentative 10 km.":"Veille de sortie longue."});
   // Dimanche
   if(w===8){add(6,{k:"run",t:"TENTATIVE 10 km",dur:"1h15",d1:["Échauffement 20' + gammes + 4 lignes droites","10 km : départ à 3:59-4:00, tenir régulier jusqu'au km 7, puis donner tout ce qui reste (objectif < 40:00)","Retour au calme 10-15'"],why:"Mesure ta forme avant le bloc marathon. Choisis un parcours plat et à l'abri du vent."})}
   else if(w===15){add(6,{k:"run",t:"MARATHON DE ROME 42,2 km",dur:"~3h10",d1:["Échauffement léger 10' + lignes droites","Km 1-10 : "+"4:30-4:35 volontairement prudent","Km 10-30 : allure marathon (≈"+AM+"), régulier","Km 30-42 : tenir, puis donner si les jambes répondent","Plan nutrition : gel toutes les 30-35 min, eau à chaque ravitaillement"],why:"Objectif 3:05-3:10 à confirmer après la tentative 10 km."})}
