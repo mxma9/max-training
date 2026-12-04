@@ -433,8 +433,8 @@ function tmCard(){
   const has=sp.some(v=>v>0);
   return `<details class="card tm" ${has?"open":""}><summary class="row between" style="cursor:pointer"><span class="lab">Séance sur tapis</span><span class="chip ${has?"lime":""}">${has?"vitesses saisies":"saisir"}</span></summary>
   <p class="note" style="margin:10px 0">La montre sous-estime fortement l'allure sur tapis. Entre la vitesse affichée par le tapis pour chaque répétition (laisse vide une répétition non faite) : l'app calcule les vraies allures.</p>
-  <div class="grid2">${Array.from({length:N},(_,i)=>`<div><label>Rép. ${i+1} (km/h)</label><input class="tmsp" data-i="${i}" type="number" step="0.1" inputmode="decimal" value="${sp[i]||""}" placeholder="ex. 15.3"><div class="note tmp" data-i="${i}">${kmhPace(sp[i])}</div></div>`).join("")}
-  <div><label>Distance tapis (km)</label><input id="tmKm" type="number" step="0.01" inputmode="decimal" value="${t.km||""}" placeholder="ex. 11.2"></div></div>
+  <div class="grid2">${Array.from({length:N},(_,i)=>`<div><label>Rép. ${i+1} (km/h)</label><input class="tmsp" data-i="${i}" type="text" inputmode="decimal" autocomplete="off" value="${sp[i]||""}" placeholder="ex. 15.3"><div class="note tmp" data-i="${i}">${kmhPace(sp[i])}</div></div>`).join("")}
+  <div><label>Distance tapis (km)</label><input id="tmKm" type="text" inputmode="decimal" autocomplete="off" value="${t.km||""}" placeholder="ex. 11.2"></div></div>
   <div class="note" style="margin-top:8px">Cible : ${fmtPace(q.lo)}-${fmtPace(q.hi)}/km = ${(3600/q.hi).toFixed(1)}-${(3600/q.lo).toFixed(1)} km/h · arrêt à ${fmtPace(q.stop)}/km (${(3600/q.stop).toFixed(1)} km/h). Pente conseillée : 1 %.</div>
   <div style="margin-top:12px"><button class="btn" id="tmSave">Enregistrer</button></div></details>`}
 function viewToday(){
